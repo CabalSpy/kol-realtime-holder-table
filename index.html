@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CabalSpy — Holder Tab (Holder + Balance + Bundle streams)</title>
+  </head>
+  <body>
+    <div class="topbar">
+      <!-- The gateway URL is fixed and not editable, by design. -->
+      <span class="fixed-url">Gateway <b>wss://stream.cabalspy.xyz</b></span>
+      <input id="apikey" placeholder="API key" autocomplete="off" spellcheck="false" />
+      <input id="mint" placeholder="Token mint address (Solana)" autocomplete="off" spellcheck="false" />
+      <button id="go">Connect &amp; load</button>
+      <button id="clear" class="secondary">Clear</button>
+      <span class="status"><span id="dot" class="dot"></span><span id="statustext">disconnected</span></span>
+    </div>
+
+    <div class="tokenbar" id="tokenbar"><span class="muted">No token loaded.</span></div>
+
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="l">Rank</th>
+            <th class="l">Address</th>
+            <th>Balance <span class="muted">(Last activity)</span></th>
+            <th>Bought <span class="muted">(Avg MC)</span></th>
+            <th>Sold <span class="muted">(Avg MC)</span></th>
+            <th>R. PnL</th>
+            <th>Hold For</th>
+            <th>uPNL</th>
+            <th>Remaining</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr id="emptyrow"><td colspan="9" class="empty">Enter a mint and connect.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="foot">
+      R.&nbsp;PnL = <code>sold_usd − bought_usd</code> · uPNL = <code>unrealized_pnl_usd</code> (current bag value
+      minus average-cost basis; can be negative) · Remaining = <code>remaining_usd</code> (current value in token,
+      never negative) + supply share · Rank by Remaining descending.<br />
+      <b>Bundle:</b> KOL rows with a detected bundle are tinted and tagged "Bundle"; their bundle wallets appear
+      indented below (↳) with a confidence tag. The KOL is not shown twice.
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
