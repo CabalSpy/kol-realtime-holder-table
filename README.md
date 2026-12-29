@@ -80,3 +80,7 @@ changed cells so images never flicker, and refreshing time columns once a second
   runtime; there is no key, password, or internal address anywhere in the source.
 - `.gitignore` excludes `.env*`, `*.key`, `dist/` and `node_modules/`.
 - Before pushing, double-check you did not paste a real key into any file.
+
+## More from CabalSpy
+
+[Docs](https://docs.cabalspy.xyz) · [SDKs](https://docs.cabalspy.xyz/sdks) · [Deployer API](https://docs.cabalspy.xyz/deployer-profile) with 380,000+ token deployer wallets · [Webhooks](https://docs.cabalspy.xyz/webhooks) · [MCP server](https://docs.cabalspy.xyz/mcp-server) · [CabalSpy ID](https://docs.cabalspy.xyz/cabalspy-id/overview)
